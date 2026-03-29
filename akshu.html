@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Brother</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #fff;
+}
+
+.container {
+    text-align: center;
+    background: rgba(0,0,0,0.4);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+.message {
+    margin: 20px 0;
+    font-size: 1.2rem;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.box {
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 10px;
+    width: 80px;
+}
+
+.box span {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    background: #ffcc00;
+    color: #000;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #fff;
+    color: #000;
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎉 Countdown to My Brother's Birthday 🎂</h1>
+    
+    <div class="message">
+        You are not just my brother, you are my best friend and the strongest person in my life 💙<br>
+        You mean everything to me and I am so lucky to have you!
+    </div>
+
+    <div class="countdown">
+        <div class="box">
+            <span id="days">0</span>
+            Days
+        </div>
+        <div class="box">
+            <span id="hours">0</span>
+            Hours
+        </div>
+        <div class="box">
+            <span id="minutes">0</span>
+            Minutes
+        </div>
+        <div class="box">
+            <span id="seconds">0</span>
+            Seconds
+        </div>
+    </div>
+
+    <button onclick="playSong()">Play Song 🎵</button>
+    <button onclick="showMessage()">Special Message 💌</button>
+
+    <div id="extra" class="hidden">
+        You are the bestest person in my life ❤️<br>
+        Thank you for always protecting me, supporting me, and making me smile 😊<br>
+        I will always be there for you, no matter what 💪
+    </div>
+
+    <audio id="song" src="your-song.mp3"></audio>
+</div>
+
+<script>
+const birthday = new Date("October 2, 2026 00:00:00").getTime();
+
+setInterval(function() {
+    const now = new Date().getTime();
+    const gap = birthday - now;
+
+    const days = Math.floor(gap / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((gap % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}, 1000);
+
+function playSong() {
+    document.getElementById("song").play();
+}
+
+function showMessage() {
+    document.getElementById("extra").classList.toggle("hidden");
+}
+</script>
+
+</body>
+</html>
